@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-serif), 'Times New Roman', serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+}
+
+:root, :root[data-theme='dark'] {
+  --fundo: #070b1a;
+  --fundo-2: #0e1630;
+  --tinta: #ede6d6;
+  --acento: #6f93ff;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --fundo: #e4e7eb;
+  --fundo-2: #eef0f3;
+  --tinta: #0c1424;
+  --acento: #2350e8;
+  color-scheme: light;
+}
+/* sobre vídeo e foto o texto é sempre claro, nos dois temas */
+:root { --media-tinta: #ede6d6; --media-acento: #7fa0ff; }
+
+html, body { background: var(--fundo); color: var(--tinta); overflow-x: clip; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+.display { font-family: var(--font-serif); font-weight: 400; line-height: 0.86; letter-spacing: -0.025em; }
+.mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.mask > span { display: block; will-change: transform; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* botões: brilho e leve elevação */
+.cta { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; border-radius: 9999px; }
+.cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 28px var(--glow-forte); }
+
+/* destaque com brilho: spotlight que segue o cursor e borda animada */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+:root { --glow: rgba(111, 147, 255, 0.16); --glow-forte: rgba(111, 147, 255, 0.55); }
+:root[data-theme='light'] { --glow: rgba(35, 80, 232, 0.11); --glow-forte: rgba(35, 80, 232, 0.45); }
+.glow { position: relative; isolation: isolate; border-radius: 16px; }
+.glow::before, .glow::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; z-index: -1; }
+.glow::before { background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 65%); }
+.glow::after {
+  z-index: 1; padding: 1px;
+  background: conic-gradient(from var(--a), transparent 0 55%, var(--glow-forte) 78%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.glow:hover::before, .glow:focus-within::before, .glow:hover::after, .glow:focus-within::after { opacity: 1; }
+.glow:hover::after, .glow:focus-within::after { animation: giro 4s linear infinite; }
+@keyframes giro { to { --a: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .glow:hover::after, .glow:focus-within::after { animation: none; } }
+.brilha { transition: filter 0.4s ease; }
+.brilha:hover { filter: brightness(1.12) saturate(1.05); }
+
+/* ícone do tema */
+
+
+::selection { background: var(--acento); color: var(--fundo); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
+h1, h2, h3, .display { text-wrap: balance; }
+html { scrollbar-color: #2a355c var(--fundo); }
+
+/* ondulação e pressão dos botões */
+.ripple { position: absolute; border-radius: 9999px; pointer-events: none; background: var(--media-acento); opacity: 0.45; transform: scale(0); animation: onda 0.55s ease-out forwards; }
+@keyframes onda { to { transform: scale(2.6); opacity: 0; } }
+.pill { position: relative; overflow: hidden; transition: transform 0.15s ease; }
+.pill:active { transform: scale(0.96); }
+
+/* ícones da nav: cada um com o seu gesto, só com movimento permitido */
+.ico { opacity: 0.75; transition: opacity 0.3s ease; flex-shrink: 0; }
+.pill:hover .ico, .pill:focus-visible .ico { opacity: 1; }
+.ico .porta { fill: currentColor; fill-opacity: 0.4; stroke: none; }
+.ico .pl { transform-origin: 12px 14px; transform-box: view-box; }
+.ico .blades, .ico .ponteiro { transform-origin: 12px 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .pill:hover .fl, .pill:focus-visible .fl { animation: fluxo 0.7s ease-out; }
+  .pill:hover .fl2, .pill:focus-visible .fl2 { animation-delay: 0.12s; }
+  .pill:hover .ico-asa, .pill:focus-visible .ico-asa { transform: translateY(-2px); }
+  .ico-asa { transition: transform 0.4s ease, opacity 0.3s ease; }
+  .ico .pl { transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1); }
+  .pill:hover .pl1, .pill:focus-visible .pl1 { transform: rotate(-32deg) translateX(-1px); }
+  .pill:hover .pl3, .pill:focus-visible .pl3 { transform: rotate(32deg) translateX(1px); }
+  .pill:hover .blades, .pill:focus-visible .blades { animation: gira 0.8s cubic-bezier(0.5, 0, 0.9, 0.6); }
+  .ico .porta { transition: transform 0.45s ease; }
+  .pill:hover .porta, .pill:focus-visible .porta { transform: translateY(-7px); }
+  .pill:hover .ponteiro, .pill:focus-visible .ponteiro { animation: gira 0.9s ease-in-out; }
+  .pill:hover .interrog, .pill:focus-visible .interrog { animation: pula 0.5s ease-out; }
+}
+@keyframes fluxo { from { transform: translateX(-5px); opacity: 0; } to { transform: translateX(3px); opacity: 1; } }
+@keyframes gira { to { transform: rotate(360deg); } }
+@keyframes pula { 30% { transform: translateY(-3px); } 60% { transform: translateY(0); } 80% { transform: translateY(-1px); } }
+
+/* tema: raios do sol giram para fora e a lua entra */
+.i-sun, .i-moon { position: absolute; display: block; transition: transform 0.5s ease, opacity 0.35s ease; }
+:root[data-theme='dark'] .i-sun, :root:not([data-theme]) .i-sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
+:root[data-theme='light'] .i-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
