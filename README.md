@@ -52,10 +52,9 @@ Os testes de navegador conferem rolagem horizontal em vários tamanhos de tela, 
 - Os vídeos em 1080p somam cerca de 15 MB, o que pesa em conexão lenta.
 - Os textos ainda não citam as fontes de cada dado.
 
-## Créditos e uso de IA
+## Créditos
 
 - Vídeos do Pexels e imagens geradas com IA (Google Gemini). Lista em [public/media/CREDITS.md](public/media/CREDITS.md).
-- O código foi escrito com o Claude Code, sob minha direção.
 
 ## Autor
 
